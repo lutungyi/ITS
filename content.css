@@ -1,0 +1,209 @@
+/* ITS - Content Script Styles */
+/* 所有 class 加 its- 前綴避免衝突 */
+
+/* 覆蓋層 */
+#its-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 2147483647;
+  cursor: crosshair;
+  background: rgba(0, 0, 0, 0.15);
+  user-select: none;
+}
+
+/* 選取矩形 */
+#its-selection-rect {
+  position: fixed;
+  display: none;
+  border: 2px dashed #4A90D9;
+  background: rgba(74, 144, 217, 0.08);
+  border-radius: 4px;
+  z-index: 2147483647;
+  pointer-events: none;
+}
+
+/* 提示文字 */
+#its-hint {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  pointer-events: none;
+  z-index: 2147483647;
+}
+
+/* 載入中 */
+#its-loading {
+  position: fixed;
+  z-index: 2147483646;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  padding: 10px 18px;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  color: #555;
+  transform: translateX(-50%);
+}
+
+.its-loading-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #e0e0e0;
+  border-top-color: #4A90D9;
+  border-radius: 50%;
+  animation: its-spin 0.8s linear infinite;
+}
+
+@keyframes its-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 翻譯彈窗 */
+#its-popup {
+  position: fixed;
+  z-index: 2147483646;
+  width: 340px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.16), 0 2px 8px rgba(0, 0, 0, 0.08);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+  overflow: hidden;
+  animation: its-fadeIn 0.2s ease-out;
+}
+
+@keyframes its-fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.its-popup-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 16px 16px 0 16px;
+}
+
+.its-popup-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex: 1;
+}
+
+.its-popup-word {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a1a;
+  line-height: 1.3;
+}
+
+.its-popup-pos {
+  font-size: 12px;
+  color: #fff;
+  background: #4A90D9;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.its-popup-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #999;
+  cursor: pointer;
+  padding: 0 0 0 8px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.its-popup-close:hover {
+  color: #333;
+}
+
+.its-popup-translation {
+  font-size: 17px;
+  color: #333;
+  padding: 8px 16px 0 16px;
+  font-weight: 500;
+}
+
+.its-popup-divider {
+  height: 1px;
+  background: #f0f0f0;
+  margin: 12px 16px;
+}
+
+.its-popup-example {
+  padding: 0 16px;
+}
+
+.its-popup-example-label {
+  font-size: 11px;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.its-popup-example-en {
+  font-size: 13px;
+  color: #444;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+.its-popup-example-zh {
+  font-size: 13px;
+  color: #777;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+
+.its-popup-footer {
+  padding: 10px 16px;
+  margin-top: 8px;
+  background: #f8fafe;
+  border-top: 1px solid #f0f0f0;
+}
+
+.its-popup-saved {
+  font-size: 12px;
+  color: #4A90D9;
+}
+
+/* 錯誤彈窗 */
+#its-popup.its-popup-error {
+  width: auto;
+  max-width: 400px;
+}
+
+.its-popup-error-icon {
+  font-size: 16px;
+  margin-right: 6px;
+}
+
+.its-popup-error-text {
+  font-size: 14px;
+  color: #c0392b;
+  flex: 1;
+}
+
+#its-popup.its-popup-error .its-popup-header {
+  padding: 14px 16px;
+  align-items: center;
+}

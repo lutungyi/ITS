@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ITS 單字本</title>
+  <link rel="stylesheet" href="wordlist.css">
+</head>
+<body>
+  <div class="wl-container">
+    <div class="wl-header">
+      <div class="wl-header-left">
+        <div class="wl-logo">ITS</div>
+        <h1>單字本</h1>
+        <span id="wl-count" class="wl-count"></span>
+      </div>
+      <div class="wl-header-right">
+        <input type="text" id="wl-search" class="wl-search" placeholder="搜尋單字...">
+      </div>
+    </div>
+
+    <div id="wl-empty" class="wl-empty" style="display:none">
+      <div class="wl-empty-icon">📚</div>
+      <div class="wl-empty-title">尚無單字</div>
+      <div class="wl-empty-desc">
+        按下 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd> 在任何網頁上截圖翻譯，<br>單字會自動儲存在這裡。
+      </div>
+    </div>
+
+    <div id="wl-grid" class="wl-grid"></div>
+  </div>
+  <script src="wordlist.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ITS 設定</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <div class="settings-container">
+    <div class="settings-header">
+      <div class="settings-logo">ITS</div>
+      <h1>設定</h1>
+    </div>
+
+    <div class="settings-card">
+      <h2>Google API Key</h2>
+      <p class="settings-desc">
+        請輸入您的 Google API Key，用於 Gemini 截圖辨識與翻譯。
+        可在 <a href="https://aistudio.google.com/apikey" target="_blank">Google AI Studio</a> 取得。
+      </p>
+      <div class="settings-input-group">
+        <input type="password" id="apikey" placeholder="AIza..." autocomplete="off">
+        <button id="btn-toggle" class="btn-toggle" title="顯示/隱藏">👁️</button>
+      </div>
+      <button id="btn-save" class="btn-save">儲存</button>
+      <div id="status" class="settings-status"></div>
+    </div>
+
+    <div class="settings-card">
+      <h2>使用說明</h2>
+      <ul class="settings-instructions">
+        <li>按下 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>（Mac: <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>）啟動截圖模式</li>
+        <li>或在頁面上按右鍵選擇「ITS 截圖翻譯」</li>
+        <li>拖曳滑鼠框選英文單字區域</li>
+        <li>系統將自動辨識並翻譯，結果會儲存至單字本</li>
+      </ul>
+    </div>
+  </div>
+  <script src="settings.js"></script>
+</body>
+</html>

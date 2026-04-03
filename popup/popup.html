@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <div class="popup-logo">ITS</div>
+    <h1 class="popup-title">智慧翻譯</h1>
+    <p class="popup-hint">按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd> 截圖翻譯</p>
+    <div class="popup-buttons">
+      <button id="btn-wordlist" class="popup-btn popup-btn-primary">
+        <span class="popup-btn-icon">📖</span>
+        單字本
+      </button>
+      <button id="btn-settings" class="popup-btn popup-btn-secondary">
+        <span class="popup-btn-icon">⚙️</span>
+        設定
+      </button>
+    </div>
+    <div class="popup-footer">
+      <span id="word-count"></span>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+  background: #f5f7fa;
+  color: #1a1a1a;
+  min-height: 100vh;
+}
+
+.wl-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+/* 頁首 */
+.wl-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.wl-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wl-logo {
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, #4A90D9, #357ABD);
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+  text-align: center;
+  border-radius: 10px;
+  letter-spacing: -1px;
+}
+
+.wl-header h1 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.wl-count {
+  font-size: 13px;
+  color: #888;
+  background: #eee;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+
+.wl-search {
+  padding: 9px 14px;
+  border: 1.5px solid #ddd;
+  border-radius: 10px;
+  font-size: 14px;
+  width: 220px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.wl-search:focus {
+  border-color: #4A90D9;
+  box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.1);
+}
+
+/* 空狀態 */
+.wl-empty {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.wl-empty-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.wl-empty-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.wl-empty-desc {
+  font-size: 14px;
+  color: #888;
+  line-height: 1.8;
+}
+
+.wl-empty-desc kbd {
+  display: inline-block;
+  background: #f4f4f4;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 12px;
+  font-family: inherit;
+  color: #555;
+}
+
+/* 卡片網格 */
+.wl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+/* 卡片 */
+.wl-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.2s, transform 0.2s;
+  position: relative;
+  border-left: 4px solid transparent;
+}
+
+.wl-card:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.wl-card.pinned {
+  border-left-color: #f5a623;
+}
+
+/* 卡片內容 */
+.wl-card-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.wl-card-word {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.wl-card-pos {
+  font-size: 11px;
+  color: #fff;
+  background: #4A90D9;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.wl-card-translation {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.wl-card-example-label {
+  font-size: 10px;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.wl-card-example-en {
+  font-size: 13px;
+  color: #555;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.wl-card-example-zh {
+  font-size: 13px;
+  color: #888;
+  line-height: 1.6;
+  margin-top: 2px;
+}
+
+/* 卡片底部按鈕 */
+.wl-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.wl-card-btn {
+  border: none;
+  background: #f5f5f5;
+  color: #777;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.wl-card-btn:hover {
+  background: #eee;
+  color: #333;
+}
+
+.wl-card-btn.pin-active {
+  background: #fef6e6;
+  color: #f5a623;
+}
+
+.wl-card-btn.delete:hover {
+  background: #fde8e8;
+  color: #c0392b;
+}
+
+.wl-card-date {
+  font-size: 11px;
+  color: #bbb;
+  margin-top: 8px;
+}
