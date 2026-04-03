@@ -59,6 +59,41 @@ body {
   border-radius: 12px;
 }
 
+.wl-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wl-sort {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wl-sort-label {
+  font-size: 13px;
+  color: #888;
+  white-space: nowrap;
+}
+
+.wl-sort-select {
+  padding: 8px 12px;
+  border: 1.5px solid #ddd;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #555;
+  background: #fff;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.wl-sort-select:focus {
+  border-color: #4A90D9;
+  box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.1);
+}
+
 .wl-search {
   padding: 9px 14px;
   border: 1.5px solid #ddd;

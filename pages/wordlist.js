@@ -2,6 +2,7 @@ const gridEl = document.getElementById('wl-grid');
 const emptyEl = document.getElementById('wl-empty');
 const countEl = document.getElementById('wl-count');
 const searchEl = document.getElementById('wl-search');
+const sortEl = document.getElementById('wl-sort');
 
 let allWords = [];
 
@@ -28,13 +29,26 @@ function renderFiltered() {
 
 // 排序並渲染卡片
 function renderCards(words) {
-  // 排序：置頂優先（依 pinnedAt 降序）→ 未置頂（依 createdAt 降序）
-  const sorted = [...words].sort((a, b) => {
-    if (a.pinned && !b.pinned) return -1;
-    if (!a.pinned && b.pinned) return 1;
-    if (a.pinned && b.pinned) return (b.pinnedAt || 0) - (a.pinnedAt || 0);
-    return b.createdAt - a.createdAt;
-  });
+  const pinned = words.filter(w => w.pinned);
+  const unpinned = words.filter(w => !w.pinned);
+
+  // 置頂卡片固定依 pinnedAt 降序
+  pinned.sort((a, b) => (b.pinnedAt || 0) - (a.pinnedAt || 0));
+
+  // 未置頂卡片依選擇的排序方式
+  const sortMode = sortEl.value;
+  if (sortMode === 'alpha') {
+    unpinned.sort((a, b) => a.word.localeCompare(b.word, 'en', { sensitivity: 'base' }));
+  } else if (sortMode === 'random') {
+    for (let i = unpinned.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [unpinned[i], unpinned[j]] = [unpinned[j], unpinned[i]];
+    }
+  } else {
+    unpinned.sort((a, b) => b.createdAt - a.createdAt);
+  }
+
+  const sorted = [...pinned, ...unpinned];
 
   // 更新計數
   countEl.textContent = `${allWords.length} 個單字`;
@@ -112,8 +126,9 @@ async function deleteWord(wordId) {
   renderFiltered();
 }
 
-// 搜尋
+// 搜尋與排序
 searchEl.addEventListener('input', renderFiltered);
+sortEl.addEventListener('change', renderFiltered);
 
 // HTML 跳脫
 function escapeHTML(str) {
